@@ -6,6 +6,8 @@ import { Menu, X, ShoppingBag, Heart, Search } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Container } from "@/components/ui/container";
 import { useCart } from "@/store/cart";
+import { useUi } from "@/store/ui";
+import { SearchPanel } from "@/components/layout/search-panel";
 
 const navigation = [
   { name: "Shop", href: "/shop" },
@@ -16,6 +18,8 @@ const navigation = [
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const count = useCart((s) => s.items.reduce((n, i) => n + i.quantity, 0));
+  const setCartOpen = useUi((s) => s.setCartOpen);
+  const [searchOpen, setSearchOpen] = useState(false);
 
   return (
     <>
@@ -57,8 +61,10 @@ export function Navbar() {
             <div className="flex items-center gap-1 sm:gap-3">
               <button
                 type="button"
-                className="hidden sm:flex p-2 text-neutral-700 hover:text-neutral-950 transition-colors"
+                onClick={() => setSearchOpen((open) => !open)}
+                className="p-2 text-neutral-700 hover:text-neutral-950 transition-colors"
                 aria-label="Search"
+                aria-expanded={searchOpen}
               >
                 <Search className="h-5 w-5" />
               </button>
@@ -71,20 +77,21 @@ export function Navbar() {
                 <Heart className="h-5 w-5" />
               </Link>
 
-              <Link
-                href="/cart"
+              <button
+                type="button"
+                onClick={() => setCartOpen(true)}
                 className="relative p-2 text-neutral-700 hover:text-neutral-950 transition-colors"
-                aria-label="Cart"
+                aria-label="Open cart"
               >
                 <ShoppingBag className="h-5 w-5" />
-                {/* Cart count badge (will connect to Zustand later) */}
                 <span className="absolute right-1 top-1 flex h-4 w-4 items-center justify-center rounded-full bg-neutral-950 text-[10px] font-medium text-white">
-                  0
+                  {count}
                 </span>
-              </Link>
+              </button>
             </div>
           </div>
         </Container>
+        {searchOpen && <SearchPanel onClose={() => setSearchOpen(false)} />}
 
       </header>
 
@@ -92,7 +99,7 @@ export function Navbar() {
       <div
         className={cn(
           "fixed inset-0 z-50 bg-white transition-transform duration-300 lg:hidden",
-          mobileOpen ? "translate-x-0" : "-translate-x-full"
+          mobileOpen ? "translate-x-0" : "invisible -translate-x-full"
         )}
       >
         <div className="flex h-16 items-center justify-between px-4 border-b border-neutral-200">

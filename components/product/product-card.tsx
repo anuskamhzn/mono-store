@@ -19,7 +19,7 @@ export function ProductCard({
   return (
     <Link
       href={href}
-      className={cn("group block", className)}
+      className={cn("group block transition-transform duration-300 motion-safe:hover:-translate-y-1", className)}
     >
       {/* Image */}
       <div className="relative aspect-[3/4] overflow-hidden bg-neutral-100 mb-4">

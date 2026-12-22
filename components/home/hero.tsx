@@ -23,7 +23,7 @@ export function Hero() {
 
           {/* Framed like an old photo print */}
           <figure className="border border-neutral-300 p-3">
-            <div className="aspect-[4/5] bg-neutral-100" />
+            <img src="/hero.jpeg" alt="Model in a long black wool coat" className="aspect-[4/5] w-full object-cover" />
             <figcaption className="pt-3 font-serif text-sm italic text-neutral-500">
               The wool coat, winter edit
             </figcaption>

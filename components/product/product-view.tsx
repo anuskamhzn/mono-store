@@ -6,6 +6,8 @@ import { useCart } from "@/store/cart";
 import { cn } from "@/lib/utils";
 import type { Product } from "@/types";
 import { useWishlist } from "@/store/wishlist";
+import { useUi } from "@/store/ui";
+import { Heart, ShoppingBag } from "lucide-react";
 
 export function ProductView({ product }: { product: Product }) {
   const [active, setActive] = useState(0);
@@ -15,6 +17,7 @@ export function ProductView({ product }: { product: Product }) {
   const addItem = useCart((s) => s.addItem);
   const saved = useWishlist((s) => s.slugs.includes(product.slug));
   const toggle = useWishlist((s) => s.toggle);
+  const setCartOpen = useUi((s) => s.setCartOpen);
 
   // Three grey frames until you add real photos
   const gallery = product.images.length ? product.images : ["", "", ""];
@@ -26,6 +29,7 @@ export function ProductView({ product }: { product: Product }) {
     }
     addItem({ slug: product.slug, size, quantity });
     setMessage("Added to cart.");
+    setCartOpen(true);
   };
 
   return (
@@ -78,16 +82,46 @@ export function ProductView({ product }: { product: Product }) {
           </div>
         )}
 
-        <div className="mt-8 flex gap-3">
-          <div className="flex items-center border border-neutral-300">
-            <button type="button" className="h-11 w-11" aria-label="Decrease quantity" onClick={() => setQuantity((q) => Math.max(1, q - 1))}>−</button>
-            <span className="w-8 text-center text-sm">{quantity}</span>
-            <button type="button" className="h-11 w-11" aria-label="Increase quantity" onClick={() => setQuantity((q) => q + 1)}>+</button>
+        <div className="mt-8 max-w-md space-y-3">
+          <div className="flex gap-3">
+            <div className="flex h-12 shrink-0 items-center border border-neutral-300">
+              <button
+                type="button"
+                className="h-full w-11 hover:bg-neutral-100 disabled:opacity-30"
+                aria-label="Decrease quantity"
+                disabled={quantity === 1}
+                onClick={() => setQuantity((q) => q - 1)}
+              >
+                −
+              </button>
+              <span className="w-8 text-center text-sm tabular-nums">{quantity}</span>
+              <button
+                type="button"
+                className="h-full w-11 hover:bg-neutral-100"
+                aria-label="Increase quantity"
+                onClick={() => setQuantity((q) => q + 1)}
+              >
+                +
+              </button>
+            </div>
+
+            <Button className="h-12 flex-1 gap-2 whitespace-nowrap" onClick={addToCart}>
+              <ShoppingBag className="h-4 w-4" />
+              Add to cart · ${(product.price * quantity).toFixed(2)}
+            </Button>
           </div>
-          <Button className="flex-1" onClick={addToCart}>Add to cart</Button>
-          <Button variant="outline" className="mt-3 w-full" aria-pressed={saved} onClick={() => toggle(product.slug)}>
+
+          <Button
+            variant="outline"
+            className="h-12 w-full gap-2"
+            aria-pressed={saved}
+            onClick={() => toggle(product.slug)}
+          >
+            <Heart className={cn("h-4 w-4", saved && "fill-current")} />
             {saved ? "Saved to wishlist" : "Save to wishlist"}
           </Button>
+
+          <p className="min-h-5 text-sm text-neutral-600" role="status">{message}</p>
         </div>
 
         <p className="mt-3 text-sm text-neutral-600" role="status">{message}</p>

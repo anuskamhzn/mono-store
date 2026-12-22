@@ -10,7 +10,7 @@ const make = (
 ): Product => ({
   id, name, slug, price, category,
   description: "",
-  images: [],
+  images: [`/products/${slug}.jpeg`],
   ...flags,
 });
 

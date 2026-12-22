@@ -8,6 +8,19 @@ import { productDetails } from "@/data/product-details";
 
 type Params = Promise<{ slug: string }>;
 
+export function generateStaticParams() {
+  return products.map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Params }) {
+  const { slug } = await params;
+  const product = products.find((p) => p.slug === slug);
+  return {
+    title: product?.name ?? "Product",
+    description: productDetails[slug]?.description,
+  };
+}
+
 async function ProductContent({ params }: { params: Params }) {
   const { slug } = await params;
   const product = products.find((p) => p.slug === slug);

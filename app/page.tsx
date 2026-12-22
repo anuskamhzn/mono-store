@@ -2,6 +2,7 @@ import { Hero } from "@/components/home/hero";
 import { ProductSection } from "@/components/home/product-section";
 import { CategorySection } from "@/components/home/category-section";
 import { products } from "@/data/products";
+import { Reveal } from "@/components/ui/reveal";
 
 export default function HomePage() {
   return (
@@ -12,7 +13,7 @@ export default function HomePage() {
         href="/shop"
         products={products.filter((p) => p.isFeatured)}
       />
-      <CategorySection />
+      <Reveal><CategorySection /></Reveal>
       <ProductSection
         title="New arrivals"
         href="/shop?sort=new"

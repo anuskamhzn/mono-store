@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { ProductBrowser } from "@/components/product/product-browser";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
+import type { Metadata } from "next";
 
 type SearchParams = Promise<{ sort?: string }>;
 
@@ -28,3 +29,5 @@ export default function ShopPage({
     </Section>
   );
 }
+
+export const metadata: Metadata = { title: "Shop" };
