@@ -16,72 +16,75 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-neutral-200 bg-white/90 backdrop-blur-md">
-      <Container>
-        <div className="flex h-16 items-center justify-between lg:h-20">
-          {/* Mobile menu button */}
-          <button
-            type="button"
-            className="lg:hidden -ml-2 p-2 text-neutral-900"
-            onClick={() => setMobileOpen(true)}
-            aria-label="Open menu"
-          >
-            <Menu className="h-5 w-5" />
-          </button>
-
-          {/* Logo */}
-          <Link
-            href="/"
-            className="font-serif text-2xl tracking-tight text-neutral-950 lg:text-3xl"
-          >
-            MONO.
-          </Link>
-
-          {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-10">
-            {navigation.map((item) => (
-              <Link
-                key={item.name}
-                href={item.href}
-                className="text-sm tracking-wide text-neutral-600 transition-colors hover:text-neutral-950"
-              >
-                {item.name}
-              </Link>
-            ))}
-          </nav>
-
-          {/* Icons */}
-          <div className="flex items-center gap-1 sm:gap-3">
+    <>
+      <header className="sticky top-0 z-50 border-b border-neutral-200 bg-white/90 backdrop-blur-md">
+        <Container>
+          <div className="flex h-16 items-center justify-between lg:h-20">
+            {/* Mobile menu button */}
             <button
               type="button"
-              className="hidden sm:flex p-2 text-neutral-700 hover:text-neutral-950 transition-colors"
-              aria-label="Search"
+              className="lg:hidden -ml-2 p-2 text-neutral-900"
+              onClick={() => setMobileOpen(true)}
+              aria-label="Open menu"
             >
-              <Search className="h-5 w-5" />
+              <Menu className="h-5 w-5" />
             </button>
 
+            {/* Logo */}
             <Link
-              href="/wishlist"
-              className="p-2 text-neutral-700 hover:text-neutral-950 transition-colors"
-              aria-label="Wishlist"
+              href="/"
+              className="font-serif text-2xl tracking-tight text-neutral-950 lg:text-3xl"
             >
-              <Heart className="h-5 w-5" />
+              MONO.
             </Link>
 
-            <Link
-              href="/cart"
-              className="relative p-2 text-neutral-700 hover:text-neutral-950 transition-colors"
-              aria-label="Cart"
-            >
-              <ShoppingBag className="h-5 w-5" />
-              {/* Cart count badge (will connect to Zustand later) */}
-              <span className="absolute right-1 top-1 flex h-4 w-4 items-center justify-center rounded-full bg-neutral-950 text-[10px] font-medium text-white">
-                0
-              </span>
-            </Link>
+            {/* Desktop Navigation */}
+            <nav className="hidden lg:flex items-center gap-10">
+              {navigation.map((item) => (
+                <Link
+                  key={item.name}
+                  href={item.href}
+                  className="text-sm tracking-wide text-neutral-600 transition-colors hover:text-neutral-950"
+                >
+                  {item.name}
+                </Link>
+              ))}
+            </nav>
+
+            {/* Icons */}
+            <div className="flex items-center gap-1 sm:gap-3">
+              <button
+                type="button"
+                className="hidden sm:flex p-2 text-neutral-700 hover:text-neutral-950 transition-colors"
+                aria-label="Search"
+              >
+                <Search className="h-5 w-5" />
+              </button>
+
+              <Link
+                href="/wishlist"
+                className="p-2 text-neutral-700 hover:text-neutral-950 transition-colors"
+                aria-label="Wishlist"
+              >
+                <Heart className="h-5 w-5" />
+              </Link>
+
+              <Link
+                href="/cart"
+                className="relative p-2 text-neutral-700 hover:text-neutral-950 transition-colors"
+                aria-label="Cart"
+              >
+                <ShoppingBag className="h-5 w-5" />
+                {/* Cart count badge (will connect to Zustand later) */}
+                <span className="absolute right-1 top-1 flex h-4 w-4 items-center justify-center rounded-full bg-neutral-950 text-[10px] font-medium text-white">
+                  0
+                </span>
+              </Link>
+            </div>
           </div>
-        </div>
-      </Container>
+        </Container>
+
+      </header>
 
       {/* Mobile Menu */}
       <div
@@ -138,6 +141,6 @@ export function Navbar() {
           </div>
         </nav>
       </div>
-    </header>
+    </>
   );
 }
