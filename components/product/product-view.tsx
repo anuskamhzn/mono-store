@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { useCart } from "@/store/cart";
 import { cn } from "@/lib/utils";
 import type { Product } from "@/types";
+import { useWishlist } from "@/store/wishlist";
 
 export function ProductView({ product }: { product: Product }) {
   const [active, setActive] = useState(0);
@@ -12,6 +13,8 @@ export function ProductView({ product }: { product: Product }) {
   const [quantity, setQuantity] = useState(1);
   const [message, setMessage] = useState("");
   const addItem = useCart((s) => s.addItem);
+  const saved = useWishlist((s) => s.slugs.includes(product.slug));
+  const toggle = useWishlist((s) => s.toggle);
 
   // Three grey frames until you add real photos
   const gallery = product.images.length ? product.images : ["", "", ""];
@@ -82,6 +85,9 @@ export function ProductView({ product }: { product: Product }) {
             <button type="button" className="h-11 w-11" aria-label="Increase quantity" onClick={() => setQuantity((q) => q + 1)}>+</button>
           </div>
           <Button className="flex-1" onClick={addToCart}>Add to cart</Button>
+          <Button variant="outline" className="mt-3 w-full" aria-pressed={saved} onClick={() => toggle(product.slug)}>
+            {saved ? "Saved to wishlist" : "Save to wishlist"}
+          </Button>
         </div>
 
         <p className="mt-3 text-sm text-neutral-600" role="status">{message}</p>

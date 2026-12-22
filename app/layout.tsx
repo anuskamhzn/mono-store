@@ -6,6 +6,7 @@ import "./globals.css";
 import { AnnouncementBar } from "@/components/layout/announcement-bar";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
+import { StoreHydration } from "@/components/layout/store-hydration";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -37,6 +38,7 @@ export default function RootLayout({
       <body className="min-h-screen bg-white text-neutral-950 font-sans antialiased">
         <AnnouncementBar />
         <Navbar />
+        <StoreHydration />
         <main className="flex-1">{children}</main>
         <Suspense fallback={<div className="h-24 border-t border-neutral-200" />}>
           <Footer />
