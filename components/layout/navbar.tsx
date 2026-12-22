@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Menu, X, ShoppingBag, Heart, Search } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Container } from "@/components/ui/container";
+import { useCart } from "@/store/cart";
 
 const navigation = [
   { name: "Shop", href: "/shop" },
@@ -14,6 +15,7 @@ const navigation = [
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const count = useCart((s) => s.items.reduce((n, i) => n + i.quantity, 0));
 
   return (
     <>
